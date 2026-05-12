@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="All-in-one free online tools: compress, convert, edit images & PDFs. Fast, secure, and no registration required. Boost your productivity with 20+ powerful tools.">
+    <meta name="keywords" content="image tools, pdf tools, compress image, convert pdf, jpg to png, merge pdf, online tools, free utilities">
+    <meta name="author" content="ToolHub">
+    <title>ToolHub | Ultimate Free Image & PDF Tools Online</title>
+    
+    <!-- Google Font & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e2b3c, #2563eb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo i {
+            background: none;
+            color: #2563eb;
+            font-size: 2rem;
+            background-clip: unset;
+            -webkit-background-clip: unset;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #334155;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #cbd5e1;
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 500;
+        }
+        .btn-outline:hover {
+            background: #f1f5f9;
+            border-color: #2563eb;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(120deg, #ffffff 0%, #f1f5f9 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #0f172a, #2563eb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #475569;
+            margin-bottom: 2rem;
+        }
+        .search-bar {
+            max-width: 550px;
+            margin: 0 auto;
+            display: flex;
+            background: white;
+            border-radius: 60px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+        .search-bar input {
+            flex: 1;
+            padding: 0.9rem 1.5rem;
+            border: none;
+            font-size: 1rem;
+            outline: none;
+        }
+        .search-bar button {
+            background: #2563eb;
+            border: none;
+            padding: 0 1.8rem;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .search-bar button:hover {
+            background: #1d4ed8;
+        }
+
+        /* Categories */
+        .categories {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-desc {
+            color: #4b5563;
+            margin-bottom: 2rem;
+        }
+
+        /* Tools Grid */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 3rem;
+        }
+        .tool-card {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #eef2f8;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+            border-color: #cbdff2;
+        }
+        .tool-icon {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            background: #eef3ff;
+            padding: 0.8rem;
+            border-radius: 1.2rem;
+            color: #2563eb;
+        }
+        .tool-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .tool-card p {
+            color: #5b6e8c;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .badge {
+            font-size: 0.7rem;
+            background: #e2e8f0;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 500;
+            display: inline-block;
+        }
+        .popular {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        /* Featured banner */
+        .featured-banner {
+            background: linear-gradient(110deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 1.8rem;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .featured-text {
+            color: white;
+        }
+        .featured-text h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+        .featured-btn {
+            background: #facc15;
+            color: #0f172a;
+            padding: 0.8rem 2rem;
+            border-radius: 2rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .featured-btn:hover {
+            background: #ffdd44;
+            transform: scale(1.02);
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            text-align: center;
+            gap: 2rem;
+            margin: 3rem 0;
+            padding: 2rem;
+            background: #eef3ff;
+            border-radius: 2rem;
+        }
+        .stat-item h4 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1e293b;
+        }
+        .stat-item p {
+            color: #475569;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 3rem 2rem 2rem;
+            margin-top: 3rem;
+        }
+        .footer-grid {
+            max-width: 1400px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+        .footer-col a {
+            display: block;
+            color: #94a3b8;
+            text-decoration: none;
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+        }
+        .footer-col a:hover {
+            color: #60a5fa;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #1e293b;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            .featured-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #e0f2fe 0%, #ffffff 100%);
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <i class="fas fa-toolbox"></i>
+            <span>ToolHub</span>
+        </div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#image-tools">Image Tools</a>
+            <a href="#pdf-tools">PDF Tools</a>
+            <a href="#popular">Popular</a>
+            <a href="#" class="btn-outline"><i class="fas fa-star"></i> All Tools</a>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Your All-in-One Toolkit for Images & PDFs</h1>
+        <p>Free, fast, and secure. Compress, convert, edit, and optimize without any registration.</p>
+        <div class="search-bar">
+            <input type="text" placeholder="Search tool: compress, merge, convert... " id="toolSearch">
+            <button id="searchBtn"><i class="fas fa-search"></i> Search</button>
+        </div>
+        <div style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center;">
+            <span style="background:#eef2ff; padding:0.3rem 0.9rem; border-radius:30px;">⭐ 500k+ users</span>
+            <span style="background:#eef2ff; padding:0.3rem 0.9rem; border-radius:30px;">🔒 100% local processing</span>
+        </div>
+    </div>
+</section>
+
+<div class="categories" id="image-tools">
+    <div class="section-title">
+        <i class="fas fa-image" style="color:#2563eb;"></i> 
+        <span>🖼️ Image Tools</span>
+    </div>
+    <div class="section-desc">Powerful utilities to compress, resize, convert, and enhance your images instantly.</div>
+    <div class="tools-grid" id="imageToolsGrid">
+        <!-- Dynamic Cards will be displayed via JS? but static for reliability + interactive filtering -->
+    </div>
+</div>
+
+<div class="categories" id="pdf-tools">
+    <div class="section-title">
+        <i class="fas fa-file-pdf" style="color:#dc2626;"></i>
+        <span>📄 PDF Tools</span>
+    </div>
+    <div class="section-desc">Merge, split, compress, and convert PDF documents effortlessly.</div>
+    <div class="tools-grid" id="pdfToolsGrid"></div>
+</div>
+
+<div class="categories" id="popular">
+    <div class="section-title">
+        <i class="fas fa-fire"></i>
+        <span>🔥 Most Popular Tools</span>
+    </div>
+    <div class="tools-grid" id="popularToolsGrid"></div>
+</div>
+
+<div class="categories">
+    <div class="featured-banner">
+        <div class="featured-text">
+            <h3>⚡ Turbo Compressor Suite</h3>
+            <p>Reduce image size up to 80% without losing quality & compress PDFs to share easily.</p>
+        </div>
+        <a href="#" class="featured-btn">Try Now →</a>
+    </div>
+    
+    <div class="stats">
+        <div class="stat-item"><h4>1.2M+</h4><p>Files Processed</p></div>
+        <div class="stat-item"><h4>35+</h4><p>Professional Tools</p></div>
+        <div class="stat-item"><h4>24/7</h4><p>Free Access</p></div>
+        <div class="stat-item"><h4>🔐</h4><p>Privacy First</p></div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>ToolHub</h4>
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+        </div>
+        <div class="footer-col">
+            <h4>Image Tools</h4>
+            <a href="#">Compress Image</a>
+            <a href="#">PNG to JPG</a>
+            <a href="#">Resize Image</a>
+            <a href="#">Background Remover</a>
+        </div>
+        <div class="footer-col">
+            <h4>PDF Tools</h4>
+            <a href="#">Merge PDF</a>
+            <a href="#">Split PDF</a>
+            <a href="#">PDF to Word</a>
+            <a href="#">Compress PDF</a>
+        </div>
+        <div class="footer-col">
+            <h4>Support</h4>
+            <a href="#">Help Center</a>
+            <a href="#">Report Issue</a>
+            <a href="#">API Access</a>
+        </div>
+    </div>
+    <div class="copyright">
+        <i class="far fa-copyright"></i> 2025 ToolHub — All-in-One Productivity Suite. No data stored, fully client-side.
+    </div>
+</footer>
+
+<script>
+    // Comprehensive tools data
+    const toolsData = [
+        // Image Tools (12 tools)
+        { id: 1, name: "Image Compressor", desc: "Reduce image file size by up to 80% with adjustable quality", icon: "fas fa-compress-alt", category: "image", popular: true, link: "#" },
+        { id: 2, name: "JPG to PNG", desc: "Convert JPG/JPEG images to PNG format with transparency", icon: "fas fa-exchange-alt", category: "image", popular: true, link: "#" },
+        { id: 3, name: "PNG to JPG", desc: "Convert PNG to high-quality JPG, reduce size", icon: "fas fa-file-image", category: "image", popular: false, link: "#" },
+        { id: 4, name: "Resize Image", desc: "Scale images to exact dimensions or percentage", icon: "fas fa-expand-arrows-alt", category: "image", popular: true, link: "#" },
+        { id: 5, name: "WebP Converter", desc: "Convert any image to WebP for modern web", icon: "fab fa-chrome", category: "image", popular: false, link: "#" },
+        { id: 6, name: "Image Cropper", desc: "Crop images with custom aspect ratios", icon: "fas fa-crop-alt", category: "image", popular: false, link: "#" },
+        { id: 7, name: "Rotate Image", desc: "Rotate, flip, or adjust orientation", icon: "fas fa-sync-alt", category: "image", popular: false, link: "#" },
+        { id: 8, name: "Image to Base64", desc: "Convert images to Base64 string for embedding", icon: "fas fa-code", category: "image", popular: false, link: "#" },
+        { id: 9, name: "Watermark Tool", desc: "Add text or logo watermark to images", icon: "fas fa-water", category: "image", popular: false, link: "#" },
+        { id: 10, name: "Image Optimizer", desc: "Advanced lossless optimization", icon: "fas fa-magic", category: "image", popular: true, link: "#" },
+        { id: 11, name: "HEIC to JPG", desc: "Convert Apple HEIC photos to JPG", icon: "fab fa-apple", category: "image", popular: false, link: "#" },
+        { id: 12, name: "Background Eraser", desc: "Remove background automatically", icon: "fas fa-eraser", category: "image", popular: true, link: "#" },
+        // PDF Tools (10 tools)
+        { id: 13, name: "PDF Compressor", desc: "Reduce PDF file size without quality loss", icon: "fas fa-file-pdf", category: "pdf", popular: true, link: "#" },
+        { id: 14, name: "Merge PDF", desc: "Combine multiple PDFs into one document", icon: "fas fa-object-group", category: "pdf", popular: true, link: "#" },
+        { id: 15, name: "Split PDF", desc: "Extract pages or split by range", icon: "fas fa-cut", category: "pdf", popular: true, link: "#" },
+        { id: 16, name: "PDF to JPG", desc: "Convert PDF pages to high-res images", icon: "fas fa-camera", category: "pdf", popular: false, link: "#" },
+        { id: 17, name: "JPG to PDF", desc: "Combine images into a single PDF", icon: "fas fa-images", category: "pdf", popular: true, link: "#" },
+        { id: 18, name: "PDF to Word", desc: "Convert PDF to editable DOCX", icon: "fab fa-microsoft", category: "pdf", popular: false, link: "#" },
+        { id: 19, name: "Protect PDF", desc: "Add password security to PDFs", icon: "fas fa-lock", category: "pdf", popular: false, link: "#" },
+        { id: 20, name: "PDF Unlock", desc: "Remove PDF restrictions", icon: "fas fa-unlock-alt", category: "pdf", popular: false, link: "#" },
+        { id: 21, name: "Rotate PDF", desc: "Permanently rotate PDF pages", icon: "fas fa-undo-alt", category: "pdf", popular: false, link: "#" },
+        { id: 22, name: "PDF Metadata", desc: "View and edit PDF properties", icon: "fas fa-info-circle", category: "pdf", popular: false, link: "#" }
+    ];
+
+    // Helper to render grid
+    function renderTools(tools, containerId) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        if (tools.length === 0) {
+            container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:2rem;">🔍 No tools found. Try another keyword.</div>`;
+            return;
+        }
+        container.innerHTML = tools.map(tool => `
+            <a href="${tool.link}" class="tool-card" data-tool-name="${tool.name.toLowerCase()}">
+                <div class="tool-icon"><i class="${tool.icon}"></i></div>
+                <h3>${tool.name}</h3>
+                <p>${tool.desc}</p>
+                <div class="badge ${tool.popular ? 'popular' : ''}">${tool.popular ? '⭐ Popular' : 'Tool'}</div>
+            </a>
+        `).join('');
+    }
+
+    // filter by category
+    const imageTools = toolsData.filter(t => t.category === 'image');
+    const pdfTools = toolsData.filter(t => t.category === 'pdf');
+    const popularTools = toolsData.filter(t => t.popular === true);
+    
+    // initial render
+    renderTools(imageTools, 'imageToolsGrid');
+    renderTools(pdfTools, 'pdfToolsGrid');
+    renderTools(popularTools, 'popularToolsGrid');
+    
+    // search functionality with dynamic filtering across all tools (global)
+    const searchInput = document.getElementById('toolSearch');
+    const searchBtn = document.getElementById('searchBtn');
+    
+    function performGlobalSearch() {
+        const query = searchInput.value.trim().toLowerCase();
+        if (query === "") {
+            // Reset to original grouped views
+            renderTools(imageTools, 'imageToolsGrid');
+            renderTools(pdfTools, 'pdfToolsGrid');
+            renderTools(popularTools, 'popularToolsGrid');
+            // scroll to image tools
+            return;
+        }
+        const filteredAll = toolsData.filter(tool => 
+            tool.name.toLowerCase().includes(query) || 
+            tool.desc.toLowerCase().includes(query) ||
+            tool.category.includes(query)
+        );
+        // Show filtered results in both sections? better to combine in both but that may cause duplication. Instead show a message.
+        // For simplicity: Show unified results in imageToolsGrid and clear others with info.
+        document.getElementById('imageToolsGrid').innerHTML = `<div style="grid-column:1/-1; background:white; border-radius:2rem; padding:2rem; text-align:center;">
+            <i class="fas fa-search" style="font-size:2rem;"></i><h3>Search Results for "${query}"</h3>
+            <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:1.5rem; margin-top:1.5rem;">
+                ${filteredAll.map(tool => `
+                    <div class="tool-card" style="text-align:left;">
+                        <div class="tool-icon"><i class="${tool.icon}"></i></div>
+                        <h3>${tool.name}</h3>
+                        <p>${tool.desc}</p>
+                        <div class="badge">${tool.category === 'image' ? '🖼️ Image' : '📄 PDF'}</div>
+                    </div>
+                `).join('')}
+            </div>
+        </div>`;
+        document.getElementById('pdfToolsGrid').innerHTML = `<div style="padding:1rem; text-align:center;">📌 Showing combined results above</div>`;
+        document.getElementById('popularToolsGrid').innerHTML = `<div style="padding:1rem; text-align:center;">🔎 Use clear search to browse all tools</div>`;
+    }
+    
+    searchBtn.addEventListener('click', performGlobalSearch);
+    searchInput.addEventListener('keyup', (e) => {
+        if (e.key === 'Enter') performGlobalSearch();
+    });
+    
+    // Reset search when clicking on nav links but also add a reset helper
+    const resetSearch = () => {
+        searchInput.value = '';
+        renderTools(imageTools, 'imageToolsGrid');
+        renderTools(pdfTools, 'pdfToolsGrid');
+        renderTools(popularTools, 'popularToolsGrid');
+    };
+    document.querySelectorAll('.nav-links a, .logo').forEach(el => {
+        el.addEventListener('click', (e) => {
+            if (el.getAttribute('href') === '#' || el.classList.contains('logo')) {
+                // optional reset
+                setTimeout(() => resetSearch(), 100);
+            }
+        });
+    });
+    
+    // Minor improvement: Link placeholders show alert to indicate demo
+    const allToolCards = document.querySelectorAll('.tool-card');
+    document.body.addEventListener('click', (e) => {
+        const card = e.target.closest('.tool-card');
+        if (card && card.getAttribute('href') === '#') {
+            e.preventDefault();
+            alert(`✨ "${card.querySelector('h3')?.innerText || 'Tool'}" – This tool will be available soon. Stay tuned!`);
+        }
+    });
+    const featuredBtn = document.querySelector('.featured-btn');
+    if (featuredBtn) featuredBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('🚀 Turbo Compressor coming soon! Check back for the ultimate compression suite.');
+    });
+    
+    // Additional responsive interactions: Add smooth scroll for in-page
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId !== "#" && targetId !== "") {
+                const targetElem = document.querySelector(targetId);
+                if (targetElem) {
+                    e.preventDefault();
+                    targetElem.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+    });
+    
+    // make initial links functional for section navigation
+    const imgNav = document.querySelector('a[href="#image-tools"]');
+    const pdfNav = document.querySelector('a[href="#pdf-tools"]');
+    const popNav = document.querySelector('a[href="#popular"]');
+    if(imgNav) imgNav.addEventListener('click', (e) => {e.preventDefault(); document.getElementById('image-tools').scrollIntoView({behavior:'smooth'});});
+    if(pdfNav) pdfNav.addEventListener('click', (e) => {e.preventDefault(); document.getElementById('pdf-tools').scrollIntoView({behavior:'smooth'});});
+    if(popNav) popNav.addEventListener('click', (e) => {e.preventDefault(); document.getElementById('popular').scrollIntoView({behavior:'smooth'});});
+    
+    // Dynamic year in copyright
+    const yearSpan = document.querySelector('.copyright');
+    if (yearSpan) yearSpan.innerHTML = yearSpan.innerHTML.replace('2025', new Date().getFullYear());
+</script>
+</body>
+</html>
